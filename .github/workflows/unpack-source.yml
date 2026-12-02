@@ -1,0 +1,34 @@
+
+name: Unpack FocusFlow Source
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Unpack source archive
+        run: |
+          ZIP_FILE="FocusFlow-v2.0-CrossPlatform-Source.zip"
+          test -f "$ZIP_FILE"
+          mkdir -p /tmp/focusflow
+          unzip -q "$ZIP_FILE" -d /tmp/focusflow
+          SRC_DIR="$(find /tmp/focusflow -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+          test -n "$SRC_DIR"
+          cp -a "$SRC_DIR"/. .
+          rm "$ZIP_FILE"
+
+      - name: Commit extracted project
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract FocusFlow v2.0 source" || echo "No changes"
+          git push
