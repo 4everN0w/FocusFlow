@@ -1,5 +1,7 @@
-
-name: Unpack FocusFlow Source
+-name: Checkout repository
+uses: actions/checkout@v4
+with:
+  token: ${{ secrets.GH_PAT }}
 
 on:
   workflow_dispatch:
