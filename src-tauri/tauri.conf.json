@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "FocusFlow",
+  "version": "2.0.0",
+  "identifier": "com.focusflow.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "FocusFlow",
+        "width": 1050,
+        "height": 780,
+        "minWidth": 360,
+        "minHeight": 520,
+        "alwaysOnTop": false,
+        "center": true
+      }
+    ],
+    "security": {"csp": null}
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "msi", "dmg", "app"],
+    "icon": []
+  },
+  "plugins": {
+    "deep-link": {
+      "desktop": {"schemes": ["focusflow"]}
+    }
+  }
+}
