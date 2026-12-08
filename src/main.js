@@ -83,10 +83,35 @@ async function authChanged(session) {
     }).subscribe();
   } else { setStatus("本地模式"); setAuthMessage("尚未连接云端账号；任务暂存在本设备。"); }
 }
-supabase.auth.onAuthStateChange((_event, session) => { queueMicrotask(() => authChanged(session)); });
-const {data:{session}} = await supabase.auth.getSession();
-tasks = localRead(); render();
-await authChanged(session);
-window.addEventListener("online", () => { if (user) loadCloud(); });
-setInterval(() => { if (user && navigator.onLine) loadCloud(); }, 60000);
-if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+
+supabase.auth.onAuthStateChange((_event, session) => {
+  queueMicrotask(() => authChanged(session));
+});
+
+async function initializeFocusFlow() {
+  tasks = localRead();
+  render();
+
+  const { data: { session } } = await supabase.auth.getSession();
+  await authChanged(session);
+
+  window.addEventListener("online", () => {
+    if (user) loadCloud();
+  });
+
+  setInterval(() => {
+    if (user && navigator.onLine) loadCloud();
+  }, 60000);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    });
+  }
+}
+
+initializeFocusFlow().catch(error => {
+  console.error("FocusFlow initialization failed:", error);
+  setStatus("初始化失败");
+  setAuthMessage("应用初始化失败，请刷新页面后重试。");
+});
