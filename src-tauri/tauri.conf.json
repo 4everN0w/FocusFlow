@@ -26,7 +26,10 @@
   "bundle": {
     "active": true,
     "targets": ["nsis", "msi", "dmg", "app"],
-    "icon": []
+    "icon": [
+      "icons/icon.png",
+      "icons/icon.ico"
+    ]
   },
   "plugins": {
     "deep-link": {
