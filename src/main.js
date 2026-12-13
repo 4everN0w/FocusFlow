@@ -1,5 +1,6 @@
 
 import { createClient } from "@supabase/supabase-js";
+import "./floating.js";
 import {
   SUPABASE_URL,
   SUPABASE_PUBLISHABLE_KEY,
