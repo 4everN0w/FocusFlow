@@ -1,29 +1,85 @@
+
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="FocusFlow 跨平台待办任务管理器">
-  <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101a2b" />
+  <meta name="description" content="FocusFlow 智能待办管理" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icon.svg" />
   <title>FocusFlow</title>
 </head>
 <body>
   <div id="app">
-    <header class="top"><div class="brand"><span class="logo">F</span><div><b>FocusFlow</b><small>把重要的事，一件件完成</small></div></div><button id="syncStatus" class="ghost">本地模式</button></header>
-    <main>
-      <section class="hero"><div><p class="eyebrow">YOUR DAILY FLOW</p><h1>今天，专注于<br><em>真正重要的事。</em></h1><p class="muted">记录任务，稳步完成。</p></div><div class="date" id="today"></div></section>
-      <section class="panel">
-        <form id="taskForm" class="new-task"><input id="taskTitle" maxlength="180" placeholder="添加一个新任务…" required><select id="priority" aria-label="优先级"><option value="medium">普通</option><option value="high">重要</option><option value="low">稍后</option></select><button class="primary" type="submit">添加任务</button></form>
-        <div class="toolbar"><div><b>我的任务</b><span id="count" class="count">0</span></div><div class="filters"><button data-filter="all" class="filter active">全部</button><button data-filter="open" class="filter">待完成</button><button data-filter="done" class="filter">已完成</button></div></div>
-        <ul id="tasks" class="tasks"></ul>
-        <p id="empty" class="empty">还没有任务，添加一件今天想完成的事吧。</p>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">F</span>
+        <span>FocusFlow</span>
+      </div>
+      <div class="top-actions">
+        <span id="syncStatus">本地模式</span>
+        <button id="floatingToggle" class="floating-toggle hidden" type="button">
+          悬浮模式
+        </button>
+      </div>
+    </header>
+
+    <main class="panel">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">YOUR DAILY FLOW</p>
+          <h1>把重要的事，一件一件完成。</h1>
+          <p id="today"></p>
+        </div>
+        <div class="count-card">
+          <strong id="count">0 未完成</strong>
+          <span>今天继续向前</span>
+        </div>
       </section>
-      <section class="account panel"><div><b>云端同步</b><p class="muted">每台设备首次使用时验证邮箱，之后保持登录并同步任务。</p></div><div class="auth"><input id="email" type="email" placeholder="你的邮箱地址"><button id="login" class="secondary">发送登录链接</button><button id="logout" class="ghost hidden">退出登录</button></div><small id="authMessage" class="muted">尚未连接云端账号；任务暂存在本设备。</small></section>
-      <footer>FocusFlow · 专注每一个当下</footer>
+
+      <form id="taskForm" class="task-form">
+        <input
+          id="taskTitle"
+          type="text"
+          placeholder="添加一项待办任务…"
+          maxlength="200"
+          required
+        />
+        <select id="priority" aria-label="任务优先级">
+          <option value="medium">普通</option>
+          <option value="high">重要</option>
+          <option value="low">稍后</option>
+        </select>
+        <button type="submit">＋ 添加任务</button>
+      </form>
+
+      <nav class="filters" aria-label="任务筛选">
+        <button class="filter active" data-filter="all" type="button">全部</button>
+        <button class="filter" data-filter="open" type="button">待完成</button>
+        <button class="filter" data-filter="done" type="button">已完成</button>
+      </nav>
+
+      <section class="task-section">
+        <ul id="tasks"></ul>
+        <p id="empty">暂时没有任务，添加一项开始吧。</p>
+      </section>
+
+      <section class="account">
+        <h2>云端同步</h2>
+        <p>登录后，手机和电脑可以共享任务。</p>
+        <div class="account-controls">
+          <input id="email" type="email" placeholder="登录邮箱" />
+          <button id="login" type="button">发送登录链接</button>
+          <button id="logout" class="hidden" type="button">退出登录</button>
+        </div>
+        <p id="authMessage" aria-live="polite"></p>
+      </section>
+
+      <footer>FocusFlow · 专注每一件重要的小事</footer>
     </main>
   </div>
+
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>
